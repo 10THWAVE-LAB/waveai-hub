@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WaveAI Hub — Many AI Models, One Hub</title>
+<meta name="description" content="WaveAI Hub — browse AI chat, image, video and audio models in one place. Free demos powered by Pollinations.">
+<meta name="theme-color" content="#06182e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WaveAI Hub">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg0:#04101f; --bg1:#071d33; --bg2:#0a2a4d; --bg3:#0d3a66;
+  --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09); --border:rgba(255,255,255,.12);
+  --text:#eaf4ff; --muted:#9db8d2; --muted2:#7d9bb8;
+  --cyan:#22d3ee; --cyan2:#06b6d4; --blue:#2563eb; --blue2:#3b82f6;
+  --amber:#fbbf24; --green:#34d399; --red:#f87171;
+  --radius:16px;
+}
+html,body{min-height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+  color:var(--text); overflow-x:hidden;
+  background:linear-gradient(165deg,#04101f 0%,#071d33 38%,#0a2a4d 68%,#0d3a66 100%);
+  background-attachment:fixed;
+}
+button{font:inherit;cursor:pointer;color:inherit}
+input,textarea,select{font:inherit;color:var(--text)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hidden{display:none !important}
+svg{display:block}
+.ic{width:20px;height:20px;flex:0 0 auto}
+.ic-sm{width:16px;height:16px;flex:0 0 auto}
+.ic-lg{width:26px;height:26px}
+
+/* ---------- landing / auth ---------- */
+.landing{max-width:1060px;margin:0 auto;padding:calc(26px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:26px;align-items:center}
+.hero{text-align:center;max-width:580px}
+.logo-mark{width:66px;height:66px;margin:0 auto 16px;border-radius:19px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0ea5e9,#22d3ee);box-shadow:0 10px 34px rgba(34,211,238,.4);color:#04263b}
+.logo-mark svg{width:34px;height:34px}
+.hero h1{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.12}
+.hero h1 .grad{background:linear-gradient(90deg,#7dd3fc,#22d3ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.55}
+.features{display:flex;flex-direction:column;gap:12px;margin-top:24px;text-align:left;width:100%}
+.feature{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.feature .fic{flex:0 0 40px;width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263b}
+.feature b{display:block;font-size:15.5px}
+.feature span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px;line-height:1.45}
+.auth-card{width:100%;max-width:430px;background:rgba(8,30,55,.85);border:1px solid var(--border);border-radius:22px;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.auth-card h2{font-size:21px;font-weight:800}
+.auth-card .sub{color:var(--muted);font-size:13.5px;margin:6px 0 18px;line-height:1.5}
+.auth-tabs{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:12px;padding:4px;margin-bottom:18px}
+.auth-tabs button{flex:1;min-height:42px;border:none;border-radius:9px;background:transparent;color:var(--muted);font-weight:700;font-size:14.5px}
+.auth-tabs button.active{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263b}
+label.f{display:block;font-size:13px;font-weight:700;margin:0 0 6px 2px}
+input[type=text],input[type=email],input[type=password],textarea,select{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;font-size:15px;background:rgba(3,16,31,.7);border:1px solid var(--border);margin-bottom:14px}
+textarea{min-height:76px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--cyan);outline-offset:1px}
+.keep{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);margin:2px 0 16px;cursor:pointer}
+.keep input{width:19px;height:19px;accent-color:var(--cyan2)}
+.btn-primary{width:100%;min-height:52px;border-radius:13px;border:none;font-size:15.5px;font-weight:800;color:#04263b;background:linear-gradient(135deg,#38bdf8,#22d3ee);box-shadow:0 8px 26px rgba(34,211,238,.35)}
+.btn-primary:active{transform:scale(.985)}
+.btn-primary:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{min-height:46px;border-radius:12px;font-size:14.5px;font-weight:700;background:var(--card);border:1px solid var(--border);padding:10px 16px}
+.btn-ghost:active{background:var(--card2)}
+.btn-ghost.danger{color:#fca5a5}
+.auth-msg{font-size:13.5px;line-height:1.5;border-radius:11px;padding:11px 13px;margin-bottom:14px;display:none}
+.auth-msg.err{display:block;background:rgba(248,113,113,.13);border:1px solid rgba(248,113,113,.45);color:#fecaca}
+.auth-msg.ok{display:block;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#a7f3d0}
+.forgot{display:block;margin:14px auto 0;background:none;border:none;color:var(--cyan);font-size:13.5px;font-weight:600}
+.landing footer,.app-foot{text-align:center;font-size:12.5px;color:var(--muted2);line-height:1.6;max-width:640px}
+@media(min-width:1024px){.landing{flex-direction:row;align-items:flex-start;justify-content:center;gap:56px;padding-top:calc(64px + env(safe-area-inset-top,0px))}.hero{text-align:left;flex:1;max-width:520px}.logo-mark{margin:0 0 18px}.hero h1{font-size:42px}.auth-card{flex:0 0 430px;margin-top:8px}.landing footer{grid-column:1/-1}}
+
+/* ---------- app shell ---------- */
+.app-header{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:12px;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+  background:rgba(4,16,31,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.app-header .logo-mark{width:40px;height:40px;margin:0;border-radius:12px;box-shadow:none}
+.app-header .logo-mark svg{width:22px;height:22px}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
+.brand span{display:block;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.credits-pill{display:flex;align-items:center;gap:6px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);color:var(--cyan);font-weight:800;font-size:13px;border-radius:999px;padding:7px 12px;white-space:nowrap}
+.icon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.desktop-nav{display:none;gap:6px}
+.desktop-nav button{border:1px solid transparent;background:transparent;color:var(--muted);font-weight:700;font-size:14px;padding:9px 14px;border-radius:999px}
+.desktop-nav button.active{background:rgba(34,211,238,.14);color:var(--cyan);border-color:rgba(34,211,238,.35)}
+.app-main{max-width:1240px;margin:0 auto;padding:16px 16px calc(96px + env(safe-area-inset-bottom,0px));}
+@media(min-width:1024px){
+  .app-main{padding:20px 24px 40px;display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+  .desktop-nav{display:flex}
+  .bottom-nav{display:none !important}
+  .mobile-only{display:none !important}
+}
+
+/* ---------- sidebar / model list ---------- */
+.sidebar{display:flex;flex-direction:column;gap:12px}
+.search-box{display:flex;align-items:center;gap:9px;background:rgba(3,16,31,.7);border:1px solid var(--border);border-radius:13px;padding:0 12px}
+.search-box svg{color:var(--muted)}
+.search-box input{border:none;background:transparent;min-height:46px;margin:0;padding:0;flex:1;outline:none}
+.search-box input:focus{outline:none}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{min-height:36px;padding:8px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:13.5px;font-weight:700;color:var(--muted)}
+.pill.active{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263b;border-color:transparent}
+.model-list{display:flex;flex-direction:column;gap:10px}
+.model-row{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.model-row:hover{background:var(--card2)}
+.model-row.selected{border-color:var(--cyan);background:rgba(34,211,238,.1);box-shadow:0 0 0 1px var(--cyan)}
+.logo-tile{flex:0 0 46px;width:46px;height:46px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.logo-tile img{width:30px;height:30px;object-fit:contain}
+.logo-tile .letter{font-size:22px;font-weight:800;color:#fff;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.model-info{flex:1;min-width:0}
+.model-info b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.model-info .vendor{font-size:12px;color:var(--muted)}
+.model-info .mdesc{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cat-badge{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.02em;padding:4px 8px;border-radius:999px;background:rgba(59,130,246,.18);color:#93c5fd;border:1px solid rgba(59,130,246,.35)}
+.badge-free{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(52,211,153,.15);color:#6ee7b7;border:1px solid rgba(52,211,153,.4);white-space:nowrap}
+.badge-cat{font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(251,191,36,.12);color:#fcd34d;border:1px solid rgba(251,191,36,.4);white-space:nowrap}
+.row-badges{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.fav-btn{background:none;border:none;color:var(--muted2);padding:4px}
+.fav-btn.on{color:var(--amber)}
+.fav-btn svg{width:18px;height:18px}
+.list-note{font-size:12.5px;color:var(--muted2);line-height:1.55;padding:2px 4px}
+
+/* ---------- workspace ---------- */
+.workspace{display:flex;flex-direction:column;gap:14px;min-width:0}
+.ws-card{background:rgba(8,30,55,.72);border:1px solid var(--border);border-radius:20px;padding:18px}
+.ws-head{display:flex;gap:12px;align-items:center}
+.ws-head .logo-tile{flex-basis:52px;width:52px;height:52px}
+.ws-head .logo-tile img{width:34px;height:34px}
+.ws-head h2{font-size:19px}
+.ws-head p{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.45}
+.notice{font-size:13px;line-height:1.55;border-radius:12px;padding:12px 14px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.3);color:#bae6fd}
+.notice.amber{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.35);color:#fde68a}
+.notice.red{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.4);color:#fecaca}
+.notice b{color:var(--text)}
+.chat-log{display:flex;flex-direction:column;gap:12px;min-height:220px;max-height:52vh;overflow-y:auto;padding:4px 2px}
+.msg{max-width:92%;padding:12px 14px;border-radius:15px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263b;border-bottom-right-radius:5px;font-weight:500}
+.msg.ai{align-self:flex-start;background:rgba(255,255,255,.07);border:1px solid var(--border);border-bottom-left-radius:5px}
+.msg.sys{align-self:center;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);color:#fde68a;font-size:13px;text-align:center;max-width:100%}
+.msg .mtools{display:flex;gap:8px;margin-top:8px}
+.msg .mtools button{background:none;border:1px solid var(--border);border-radius:8px;color:var(--muted);font-size:12px;font-weight:700;padding:5px 9px}
+.composer{display:flex;gap:10px;align-items:flex-end}
+.composer textarea{flex:1;margin:0;min-height:52px;max-height:140px}
+.send-btn{flex:0 0 auto;width:52px;height:52px;border-radius:14px;border:none;background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263b;display:flex;align-items:center;justify-content:center}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+.typing{color:var(--muted);font-size:13px}
+.ws-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ws-actions .btn-ghost{flex:1;min-width:150px}
+.opt-row{display:flex;gap:10px;flex-wrap:wrap}
+.opt-row label{flex:1;min-width:140px}
+.opt-row select{margin-bottom:0}
+.gen-img-wrap{border-radius:16px;overflow:hidden;border:1px solid var(--border);background:rgba(3,16,31,.6);min-height:200px;display:flex;align-items:center;justify-content:center}
+.gen-img-wrap img{width:100%;display:block}
+.gen-img-wrap .ph{color:var(--muted);font-size:13.5px;padding:32px;text-align:center;line-height:1.6}
+.cooldown{font-size:13.5px;font-weight:700;color:var(--cyan);text-align:center}
+.back-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:none;color:var(--cyan);font-weight:700;font-size:14px;padding:4px 0}
+
+/* ---------- agents ---------- */
+.section-head h2{font-size:22px;letter-spacing:-.01em}
+.section-head p{color:var(--muted);font-size:14px;margin-top:5px;line-height:1.55}
+.agent-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:640px){.agent-grid{grid-template-columns:1fr 1fr}}
+.agent-card{background:rgba(8,30,55,.72);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.agent-card .aic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(14,165,233,.25),rgba(34,211,238,.25));border:1px solid rgba(34,211,238,.35);color:var(--cyan)}
+.agent-card h3{font-size:16.5px}
+.agent-card p{font-size:13.5px;color:var(--muted);line-height:1.55;flex:1}
+.agent-card .btn-primary{min-height:46px;font-size:14.5px}
+.steps{display:flex;gap:6px;align-items:center;margin:4px 0 2px}
+.step{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--muted2);padding-top:8px;border-top:3px solid var(--border)}
+.step.on{color:var(--cyan);border-top-color:var(--cyan)}
+.step.done{color:var(--green);border-top-color:var(--green)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:9px 14px;border-radius:999px;border:1px solid var(--border);background:var(--card);font-size:13.5px;font-weight:700;color:var(--muted)}
+.chip.on{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#04263b;border-color:transparent}
+.upload-box{border:2px dashed rgba(34,211,238,.45);border-radius:14px;padding:16px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.55;cursor:pointer}
+.upload-box img{max-width:100%;max-height:240px;border-radius:10px;margin:0 auto}
+.upload-box input{display:none}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.compare figure{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:rgba(3,16,31,.6)}
+.compare img{width:100%;display:block}
+.compare figcaption{font-size:12px;font-weight:700;color:var(--muted);padding:8px 10px;text-align:center}
+
+/* ---------- inspiration ---------- */
+.inspire-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media(min-width:640px){.inspire-grid{grid-template-columns:1fr 1fr 1fr}}
+.inspire-card{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:rgba(8,30,55,.72)}
+.inspire-card img{width:100%;aspect-ratio:1;display:block;object-fit:cover}
+.inspire-card .cap{padding:11px 12px}
+.inspire-card .cap p{font-size:12.5px;color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px}
+.inspire-card button{margin-top:9px;width:100%;min-height:38px;border-radius:10px;border:1px solid rgba(34,211,238,.4);background:rgba(34,211,238,.1);color:var(--cyan);font-weight:700;font-size:13px}
+
+/* ---------- credits ---------- */
+.credit-hero{text-align:center;padding:8px 0 2px}
+.credit-hero .big{font-size:44px;font-weight:800;color:var(--cyan);line-height:1}
+.credit-hero p{color:var(--muted);font-size:13.5px;margin-top:8px}
+.bar{height:10px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#0ea5e9,#22d3ee);border-radius:999px}
+.bar-label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.cost-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+.cost-table td{padding:9px 2px;border-bottom:1px solid var(--border)}
+.cost-table td:last-child{text-align:right;font-weight:800;color:var(--cyan)}
+.gcash-box{background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.3);border-radius:14px;padding:15px;margin-top:12px;font-size:14px;line-height:1.65}
+.gcash-box .num{font-size:22px;font-weight:800;letter-spacing:.03em;color:var(--cyan)}
+.gcash-box ol{margin:10px 0 0 18px;color:var(--muted)}
+.gcash-box ol li{margin-bottom:5px}
+.gcash-box ol b{color:var(--text)}
+
+/* ---------- bottom nav ---------- */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;
+  padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(4,16,31,.92);backdrop-filter:blur(12px);border-top:1px solid var(--border)}
+.bottom-nav button{flex:1;background:none;border:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:4px 0}
+.bottom-nav button.active{color:var(--cyan)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:99;background:#0d3a66;border:1px solid rgba(34,211,238,.5);color:var(--text);font-size:14px;font-weight:600;padding:12px 18px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+@media(min-width:1024px){.toast{bottom:28px}}
+.modal-back{position:fixed;inset:0;z-index:90;background:rgba(2,8,18,.7);display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#0a2a4d;border:1px solid var(--border);border-radius:20px;padding:22px;max-width:420px;width:100%}
+.modal h3{font-size:18px;margin-bottom:8px}
+.modal p{font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:16px}
+.modal .mrow{display:flex;gap:10px}
+.modal .mrow .btn-ghost,.modal .mrow .btn-primary{flex:1}
+</style>
+</head>
+<body>
+
+<!-- ================= LANDING / LOGIN ================= -->
+<div id="authView" class="landing">
+  <div class="hero">
+    <div class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 3.5-2.5 5-1"/><path d="M2 17c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 3.5-2.5 5-1"/><path d="M2 7c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 3.5-2.5 5-1"/></svg>
+    </div>
+    <h1>WaveAI Hub<br><span class="grad">Many AI models. One hub.</span></h1>
+    <p>Browse chat, image, video and audio AI in one place. Try the free demos now — no API key needed. Paid models are listed honestly as a catalog.</p>
+    <div class="features">
+      <div class="feature"><div class="fic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>Free chat demo</b><span>Ask questions, write, plan and code — powered by the free Pollinations text service.</span></div></div>
+      <div class="feature"><div class="fic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L6 23"/></svg></div><div><b>Free image demo</b><span>Turn words into pictures with the Flux image model — free tier, about 1 image per 45 seconds.</span></div></div>
+      <div class="feature"><div class="fic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></div><div><b>Agents that do the work</b><span>Poster Maker and Photo Retouching run as guided multi-step flows. More agents coming soon.</span></div></div>
+      <div class="feature"><div class="fic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><b>Your account stays on your device</b><span>Local accounts with salted password hashing. No data is sent to our servers — there are none.</span></div></div>
+    </div>
+  </div>
+
+  <div class="auth-card">
+    <h2 id="authTitle">Welcome back</h2>
+    <p class="sub" id="authSub">Sign in to open your WaveAI Hub workspace.</p>
+    <div class="auth-tabs">
+      <button id="tabSignin" class="active" type="button">Sign in</button>
+      <button id="tabSignup" type="button">Create account</button>
+    </div>
+    <div id="authMsg" class="auth-msg"></div>
+    <form id="authForm">
+      <div id="nameWrap" class="hidden"><label class="f" for="authName">Display name</label><input type="text" id="authName" placeholder="Your name" autocomplete="name"></div>
+      <label class="f" for="authEmail">Email</label>
+      <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" required>
+      <label class="f" for="authPass">Password</label>
+      <input type="password" id="authPass" placeholder="At least 6 characters" autocomplete="current-password" minlength="6" required>
+      <label class="keep"><input type="checkbox" id="authKeep" checked> Keep me signed in</label>
+      <button class="btn-primary" type="submit" id="authSubmit">Sign in</button>
+    </form>
+    <button class="forgot" id="forgotBtn" type="button">Forgot password? Delete account and start over</button>
+  </div>
+  <footer>WaveAI Hub is an original project inspired by the idea of an AI model hub. It is not affiliated with OpenAI, Google, Anthropic, or any model vendor. Brand logos belong to their owners. Free demos are powered by Pollinations — the provider's own content filters and rate limits apply.</footer>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="appView" class="hidden">
+  <header class="app-header">
+    <div class="logo-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 3.5-2.5 5-1"/><path d="M2 17c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 3.5-2.5 5-1"/><path d="M2 7c2.5-3.5 5-3.5 7.5 0s5 3.5 7.5 0 3.5-2.5 5-1"/></svg>
+    </div>
+    <div class="brand"><b>WaveAI Hub</b><span id="brandSub">Many models. One hub.</span></div>
+    <nav class="desktop-nav" id="desktopNav">
+      <button data-view="models" class="active" type="button">Models</button>
+      <button data-view="agents" type="button">Agents</button>
+      <button data-view="inspire" type="button">Inspiration</button>
+      <button data-view="credits" type="button">Credits</button>
+    </nav>
+    <button class="credits-pill" id="creditsPill" type="button" title="Open Credits">
+      <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-2 3-2s3 .9 3 2-1 1.6-3 2-3 1-3 2 1.3 2 3 2 3-1 3-2"/></svg>
+      <span id="creditsCount">20 credits</span>
+    </button>
+    <button class="icon-btn" id="signOutBtn" type="button" title="Sign out" aria-label="Sign out">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    </button>
+  </header>
+
+  <main class="app-main">
+    <!-- Sidebar: model list (desktop always; mobile in Models view) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="search-box">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+        <input type="text" id="modelSearch" placeholder="Search models..." autocomplete="off">
+      </div>
+      <div class="pills" id="filterPills">
+        <button class="pill active" data-filter="all" type="button">All</button>
+        <button class="pill" data-filter="chat" type="button">Chat</button>
+        <button class="pill" data-filter="image" type="button">Image</button>
+        <button class="pill" data-filter="video" type="button">Video</button>
+        <button class="pill" data-filter="audio" type="button">Audio</button>
+        <button class="pill" data-filter="my" type="button">My</button>
+      </div>
+      <div class="model-list" id="modelList"></div>
+      <p class="list-note"><b style="color:var(--text)">Free</b> = works now, free demo via Pollinations. <b style="color:var(--text)">Catalog</b> = the real paid model, listed for browsing — it needs your own API key and is not connected yet.</p>
+    </aside>
+
+    <!-- Workspace / content -->
+    <section class="workspace" id="workspace">
+      <div id="view-models">
+        <div id="wsEmpty" class="ws-card">
+          <div class="ws-head">
+            <div class="logo-tile" style="background:linear-gradient(135deg,#0ea5e9,#22d3ee)"><span class="letter" style="background:transparent">W</span></div>
+            <div><h2>Pick a model to start</h2><p>Choose any model on the left. Free demos generate for real; catalog models show what they are and how to unlock them later.</p></div>
+          </div>
+          <p style="margin-top:14px;font-size:14px;color:var(--muted);line-height:1.6">Tip: start with <b style="color:var(--text)">WaveAI Chat</b> for writing and questions, or <b style="color:var(--text)">WaveAI Image</b> to turn a sentence into a picture.</p>
+          <div class="ws-actions" style="margin-top:16px">
+            <button class="btn-ghost" type="button" onclick="selectModel('wave-chat')">Open WaveAI Chat</button>
+            <button class="btn-ghost" type="button" onclick="selectModel('wave-image')">Open WaveAI Image</button>
+          </div>
+        </div>
+        <div id="wsActive" class="hidden"></div>
+      </div>
+
+      <div id="view-agents" class="hidden">
+        <div class="section-head"><h2>Agents</h2><p>Guided tools that do a whole job for you. Two are working now on the free image service; the rest are coming soon.</p></div>
+        <div class="agent-grid" id="agentGrid"></div>
+        <div id="agentFlow" class="hidden" style="margin-top:16px"></div>
+      </div>
+
+      <div id="view-inspire" class="hidden">
+        <div class="section-head"><h2>Inspiration</h2><p>Sample pictures made with the free WaveAI Image demo. Tap “Use this prompt” to remix one yourself.</p></div>
+        <div class="inspire-grid" id="inspireGrid"></div>
+      </div>
+
+      <div id="view-credits" class="hidden">
+        <div class="section-head"><h2>Credits</h2><p>Free credits refresh every day. Top-ups are handled manually by the admin over GCash.</p></div>
+        <div class="ws-card" style="margin-top:16px">
+          <div class="credit-hero"><div class="big" id="creditBig">20</div><p>free credits left today</p></div>
+          <div class="bar"><i id="creditBar" style="width:100%"></i></div>
+          <div class="bar-label"><span id="creditUsedLabel">0 of 20 used</span><span>Resets daily</span></div>
+          <table class="cost-table">
+            <tr><td>Chat message (WaveAI Chat / Code)</td><td>1 credit</td></tr>
+            <tr><td>Image (WaveAI Image)</td><td>2 credits</td></tr>
+            <tr><td>Poster Maker</td><td>2 credits</td></tr>
+            <tr><td>Photo Retouching</td><td>2 credits</td></tr>
+          </table>
+        </div>
+        <div class="ws-card" style="margin-top:14px">
+          <h3 style="font-size:17px">Top up with GCash</h3>
+          <div class="gcash-box">
+            <div>Send payment to this GCash number:</div>
+            <div class="num">0951 369 6236</div>
+            <ol>
+              <li>Send your payment via GCash to <b>09513696236</b>.</li>
+              <li>Message the admin with your <b>WaveAI Hub username (email)</b> and a screenshot of the payment.</li>
+              <li>The admin adds your credits manually after confirming the payment.</li>
+            </ol>
+            <p style="margin-top:10px;color:var(--muted)">Credit prices are set by the admin — message the admin to ask the current price before paying. No automatic top-up yet.</p>
+          </div>
+          <div class="ws-actions" style="margin-top:14px">
+            <button class="btn-ghost" type="button" id="installBtn">Download this app</button>
+            <button class="btn-ghost" type="button" id="copyGcashBtn">Copy GCash number</button>
+          </div>
+          <p id="installNote" style="margin-top:10px;font-size:13px;color:var(--muted);line-height:1.55">Install tip: on Android use your browser menu and choose “Install app” / “Add to Home screen”. On iPhone use Share, then “Add to Home Screen”.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav">
+    <button data-view="models" class="active" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>Models</button>
+    <button data-view="agents" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM4 12h4M16 12h4M12 4v4M12 16v4"/></svg>Agents</button>
+    <button data-view="inspire" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Inspire</button>
+    <button data-view="credits" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5c0-1 1.3-2 3-2s3 .9 3 2-1 1.6-3 2-3 1-3 2 1.3 2 3 2 3-1 3-2"/></svg>Credits</button>
+  </nav>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<div id="modalBack" class="modal-back hidden"><div class="modal" id="modalBox"></div></div>
+
+<script>
+"use strict";
+/* ================= helpers ================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let toastTimer = null;
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.add("hidden"), 3200); }
+function showModal(html){ $("#modalBox").innerHTML = html; $("#modalBack").classList.remove("hidden"); }
+function closeModal(){ $("#modalBack").classList.add("hidden"); }
+$("#modalBack").addEventListener("click", e => { if(e.target.id === "modalBack") closeModal(); });
+async function sha256Hex(text){
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+}
+</script>
+
+<script>
+/* ================= data: models ================= */
+/* status "free" = works now via the Pollinations free demo.
+   status "catalog" = the real paid model, listed for browsing only.
+   It needs your own API key and is NOT connected. */
+const SI = "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/";
+const MODELS = [
+  {id:"wave-chat", name:"WaveAI Chat", vendor:"Pollinations · openai-fast", cat:"chat", status:"free", demo:"chat",
+   desc:"Free chat demo — ask, write, plan, translate and code. Powered by the Pollinations free text service.", logo:SI+"openai.svg", letter:"W", tint:"#0ea5e9"},
+  {id:"wave-image", name:"WaveAI Image", vendor:"Pollinations · Flux", cat:"image", status:"free", demo:"image",
+   desc:"Free image demo — turn a sentence into a picture with the Flux model. About 1 image per 45 seconds on the free tier.", logo:SI+"openai.svg", letter:"W", tint:"#0ea5e9"},
+  {id:"wave-code", name:"WaveAI Code", vendor:"Pollinations · openai-fast", cat:"chat", status:"free", demo:"chat",
+   desc:"Free code helper — write, explain and fix code in any language. Same free text service, tuned for code.", logo:SI+"openai.svg", letter:"C", tint:"#2563eb"},
+  {id:"gpt-4o", name:"GPT-4o", vendor:"OpenAI", cat:"chat", status:"catalog", demo:null,
+   desc:"OpenAI flagship chat model — fast, strong at writing, coding and reasoning.", logo:SI+"openai.svg", letter:"O", tint:"#111111"},
+  {id:"claude-sonnet", name:"Claude Sonnet 4.5", vendor:"Anthropic", cat:"chat", status:"catalog", demo:null,
+   desc:"Anthropic chat model — careful long-form writing, analysis and coding.", logo:SI+"anthropic.svg", letter:"C", tint:"#d97757"},
+  {id:"gemini-pro", name:"Gemini 2.5 Pro", vendor:"Google", cat:"chat", status:"catalog", demo:null,
+   desc:"Google chat model — long context, strong at research, code and multimodal tasks.", logo:SI+"googlegemini.svg", letter:"G", tint:"#4285f4"},
+  {id:"deepseek-r1", name:"DeepSeek R1", vendor:"DeepSeek", cat:"chat", status:"catalog", demo:null,
+   desc:"DeepSeek reasoning model — step-by-step thinking for math, code and logic.", logo:SI+"deepseek.svg", letter:"D", tint:"#4d6bfe"},
+  {id:"qwen3", name:"Qwen 3", vendor:"Alibaba · Qwen", cat:"chat", status:"catalog", demo:null,
+   desc:"Alibaba open chat model — strong multilingual chat and coding.", logo:SI+"qwen.svg", letter:"Q", tint:"#615ced"},
+  {id:"grok-4", name:"Grok 4", vendor:"xAI", cat:"chat", status:"catalog", demo:null,
+   desc:"xAI chat model — real-time answers with a direct tone.", logo:null, letter:"X", tint:"#111111"},
+  {id:"llama-4", name:"Llama 4", vendor:"Meta", cat:"chat", status:"catalog", demo:null,
+   desc:"Meta open chat model — fast, open-weight, good for everyday chat and code.", logo:SI+"meta.svg", letter:"M", tint:"#0081fb"},
+  {id:"mistral-large", name:"Mistral Large", vendor:"Mistral AI", cat:"chat", status:"catalog", demo:null,
+   desc:"Mistral flagship chat model — strong European multilingual model.", logo:SI+"mistralai.svg", letter:"M", tint:"#ff7000"},
+  {id:"perplexity-sonar", name:"Perplexity Sonar", vendor:"Perplexity", cat:"chat", status:"catalog", demo:null,
+   desc:"Search-grounded chat — answers with live web sources.", logo:SI+"perplexity.svg", letter:"P", tint:"#20808d"},
+  {id:"midjourney-v7", name:"Midjourney v7", vendor:"Midjourney", cat:"image", status:"catalog", demo:null,
+   desc:"Artistic image model — famous for painterly, high-style images.", logo:null, letter:"M", tint:"#111111"},
+  {id:"dalle-3", name:"DALL·E 3", vendor:"OpenAI", cat:"image", status:"catalog", demo:null,
+   desc:"OpenAI image model — precise prompt following, built into ChatGPT.", logo:SI+"openai.svg", letter:"D", tint:"#111111"},
+  {id:"flux-pro", name:"Flux Pro", vendor:"Black Forest Labs", cat:"image", status:"catalog", demo:null,
+   desc:"Professional Flux image model — sharp, photorealistic results.", logo:null, letter:"F", tint:"#0ea5e9"},
+  {id:"sd35", name:"Stable Diffusion 3.5", vendor:"Stability AI", cat:"image", status:"catalog", demo:null,
+   desc:"Open image model — flexible, runs locally, huge community.", logo:null, letter:"S", tint:"#7c3aed"},
+  {id:"sora-2", name:"Sora 2", vendor:"OpenAI", cat:"video", status:"catalog", demo:null,
+   desc:"OpenAI text-to-video — cinematic clips with sound from a prompt.", logo:null, letter:"S", tint:"#111111"},
+  {id:"veo-31", name:"Veo 3.1", vendor:"Google", cat:"video", status:"catalog", demo:null,
+   desc:"Google video model — realistic motion with native audio.", logo:SI+"googlegemini.svg", letter:"V", tint:"#4285f4"},
+  {id:"kling-21", name:"Kling 2.1", vendor:"Kuaishou · Kling", cat:"video", status:"catalog", demo:null,
+   desc:"Kling video model — smooth motion, popular for short clips.", logo:null, letter:"K", tint:"#00c8c8"},
+  {id:"runway-gen4", name:"Runway Gen-4", vendor:"Runway", cat:"video", status:"catalog", demo:null,
+   desc:"Runway video model — filmmaker-grade clips and editing tools.", logo:null, letter:"R", tint:"#22c55e"},
+  {id:"pika-2", name:"Pika 2", vendor:"Pika", cat:"video", status:"catalog", demo:null,
+   desc:"Pika video model — quick stylized clips and video effects.", logo:null, letter:"P", tint:"#f472b6"},
+  {id:"luma-dream", name:"Luma Dream Machine", vendor:"Luma AI", cat:"video", status:"catalog", demo:null,
+   desc:"Luma video model — dreamy, smooth text-to-video clips.", logo:null, letter:"L", tint:"#f59e0b"},
+  {id:"suno-v5", name:"Suno v5", vendor:"Suno", cat:"audio", status:"catalog", demo:null,
+   desc:"Suno music model — full songs with vocals from a text prompt.", logo:SI+"suno.svg", letter:"S", tint:"#111111"},
+  {id:"elevenlabs-v3", name:"ElevenLabs v3", vendor:"ElevenLabs", cat:"audio", status:"catalog", demo:null,
+   desc:"ElevenLabs voice model — lifelike speech and voice cloning.", logo:SI+"elevenlabs.svg", letter:"E", tint:"#111111"},
+  {id:"huggingface", name:"Hugging Face Hub", vendor:"Hugging Face", cat:"chat", status:"catalog", demo:null,
+   desc:"Thousands of open models in one place — browse and run community models.", logo:SI+"huggingface.svg", letter:"H", tint:"#ff9d00"},
+];
+const AGENTS = [
+  {id:"poster", name:"Poster Maker", desc:"Upload a product photo or describe your product, pick a style, and get a ready-to-post advertising poster.", icon:"poster", working:true},
+  {id:"retouch", name:"Photo Retouching", desc:"Upload a photo, pick an enhancement, and get a cleaner, sharper, better-lit version.", icon:"retouch", working:true},
+  {id:"tryon", name:"Virtual Try-On", desc:"See how clothes look on a model before you buy or post them.", icon:"tryon", working:false},
+  {id:"translator", name:"AI Translator", desc:"Translate text between English, Filipino, Bisaya and more — keeping the tone.", icon:"translate", working:false},
+  {id:"logo", name:"Logo Maker", desc:"Describe your brand and get logo ideas in different styles.", icon:"logo", working:false},
+  {id:"resume", name:"Resume Builder", desc:"Turn your details into a clean, professional resume.", icon:"resume", working:false},
+];
+const INSPIRE = [
+  {img:"assets/sample-1.jpg", prompt:"Majestic ocean wave curling over a tropical beach, deep blue sea, cyan sunlight, photorealistic digital art"},
+  {img:"assets/sample-2.jpg", prompt:"Futuristic cyberpunk city street at night, neon blue and cyan lights, rain reflections, cinematic"},
+  {img:"assets/sample-3.jpg", prompt:"Cute orange cat astronaut floating in space with stars, playful digital illustration"},
+  {img:"assets/sample-4.jpg", prompt:"Minimal product poster of a blue water bottle on a bright background, studio photography, clean advertising"},
+  {img:"assets/sample-5.jpg", prompt:"Friendly robot portrait, glossy white and blue, soft studio light, 3d render"},
+  {img:"assets/sample-6.jpg", prompt:"Mountain lake at sunrise, mist, pine trees, peaceful landscape photography"},
+];
+const DAILY_CREDITS = 20;
+const COSTS = {chat:1, image:2, poster:2, retouch:2};
+const CAT_LABEL = {chat:"Chat", image:"Image", video:"Video", audio:"Audio"};
+
+/* ================= auth (local accounts, salted SHA-256) ================= */
+const LS_USERS = "wah_users", LS_SESS = "wah_session";
+const loadUsers = () => { try { return JSON.parse(localStorage.getItem(LS_USERS)) || {}; } catch(e){ return {}; } };
+const saveUsers = u => localStorage.setItem(LS_USERS, JSON.stringify(u));
+let currentUser = null; // {email, name}
+function getSession(){ return localStorage.getItem(LS_SESS) || sessionStorage.getItem(LS_SESS); }
+function setSession(email, keep){
+  localStorage.removeItem(LS_SESS); sessionStorage.removeItem(LS_SESS);
+  (keep ? localStorage : sessionStorage).setItem(LS_SESS, email);
+}
+function clearSession(){ localStorage.removeItem(LS_SESS); sessionStorage.removeItem(LS_SESS); }
+function authMsg(text, kind){ const m = $("#authMsg"); m.textContent = text; m.className = "auth-msg " + (kind || "err"); }
+let authMode = "signin";
+function setAuthMode(mode){
+  authMode = mode;
+  $("#tabSignin").classList.toggle("active", mode === "signin");
+  $("#tabSignup").classList.toggle("active", mode === "signup");
+  $("#nameWrap").classList.toggle("hidden", mode !== "signup");
+  $("#authTitle").textContent = mode === "signin" ? "Welcome back" : "Create your account";
+  $("#authSub").textContent = mode === "signin" ? "Sign in to open your WaveAI Hub workspace." : "One account for the whole hub. Stored only on this device.";
+  $("#authSubmit").textContent = mode === "signin" ? "Sign in" : "Create account";
+  $("#authMsg").className = "auth-msg"; $("#authMsg").textContent = "";
+}
+$("#tabSignin").addEventListener("click", () => setAuthMode("signin"));
+$("#tabSignup").addEventListener("click", () => setAuthMode("signup"));
+$("#authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = $("#authEmail").value.trim().toLowerCase();
+  const pass = $("#authPass").value;
+  const name = $("#authName").value.trim();
+  const keep = $("#authKeep").checked;
+  if(!email || !pass) return authMsg("Enter your email and password.");
+  if(pass.length < 6) return authMsg("Password must be at least 6 characters.");
+  const users = loadUsers();
+  if(authMode === "signup"){
+    if(users[email]) return authMsg("That email already has an account. Sign in instead.");
+    if(!name) return authMsg("Please enter your display name.");
+    const salt = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    users[email] = {name, salt, hash: await sha256Hex(salt + ":" + pass)};
+    saveUsers(users);
+    setSession(email, keep);
+    enterApp(email);
+    toast("Account created. Welcome, " + name + "!");
+  } else {
+    const acct = users[email];
+    if(!acct) return authMsg("No account for that email. Create one first.");
+    const hash = await sha256Hex(acct.salt + ":" + pass);
+    if(hash !== acct.hash) return authMsg("Wrong password. Try again, or use “Forgot password” to start over.");
+    setSession(email, keep);
+    enterApp(email);
+  }
+});
+$("#forgotBtn").addEventListener("click", () => {
+  const email = $("#authEmail").value.trim().toLowerCase();
+  if(!email) return authMsg("Type your email above first, then tap “Forgot password”.");
+  const users = loadUsers();
+  if(!users[email]) return authMsg("No account for that email — nothing to delete.");
+  showModal(`<h3>Delete this account?</h3><p>There is no password reset for local accounts. Deleting <b style="color:var(--text)">${esc(email)}</b> removes it from this device, and you can create a fresh account with the same email right after. Your credits and favorites go with it.</p>
+    <div class="mrow"><button class="btn-ghost" type="button" onclick="closeModal()">Cancel</button>
+    <button class="btn-primary" type="button" id="confirmDelete">Delete account</button></div>`);
+  $("#confirmDelete").addEventListener("click", () => {
+    const u = loadUsers(); delete u[email]; saveUsers(u);
+    clearSession(); closeModal();
+    authMsg("Account deleted. You can create a new account with the same email.", "ok");
+    setAuthMode("signup");
+  });
+});
+$("#signOutBtn").addEventListener("click", () => { clearSession(); currentUser = null; $("#appView").classList.add("hidden"); $("#authView").classList.remove("hidden"); setAuthMode("signin"); });
+
+/* ================= credits ================= */
+function creditKey(){ return "wah_credits_" + currentUser.email; }
+function todayStr(){ return new Date().toISOString().slice(0, 10); }
+function getCredits(){
+  try {
+    const rec = JSON.parse(localStorage.getItem(creditKey())) || {};
+    if(rec.date !== todayStr()) return {date: todayStr(), used: 0};
+    return rec;
+  } catch(e){ return {date: todayStr(), used: 0}; }
+}
+function creditsLeft(){ return Math.max(0, DAILY_CREDITS - getCredits().used); }
+function saveCredits(rec){ localStorage.setItem(creditKey(), JSON.stringify(rec)); }
+function spendCredits(n){
+  const rec = getCredits();
+  if(DAILY_CREDITS - rec.used < n) return false;
+  rec.used += n; saveCredits(rec); renderCredits(); return true;
+}
+function refundCredits(n){
+  const rec = getCredits(); rec.used = Math.max(0, rec.used - n); saveCredits(rec); renderCredits();
+}
+function renderCredits(){
+  const left = creditsLeft(), used = DAILY_CREDITS - left;
+  $("#creditsCount").textContent = left + " credits";
+  $("#creditBig").textContent = left;
+  $("#creditBar").style.width = (left / DAILY_CREDITS * 100) + "%";
+  $("#creditUsedLabel").textContent = used + " of " + DAILY_CREDITS + " used";
+}
+
+/* ================= navigation ================= */
+let currentView = "models";
+let selectedModelId = null;
+let mobileWsOpen = false;
+function switchView(view, noScroll){
+  currentView = view;
+  $$("#desktopNav button, #bottomNav button").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  ["models","agents","inspire","credits"].forEach(v => $("#view-" + v).classList.toggle("hidden", v !== view));
+  const isMobile = window.innerWidth < 1024;
+  if(isMobile){
+    $("#sidebar").classList.toggle("hidden", !(view === "models" && !mobileWsOpen));
+    $("#workspace").classList.toggle("hidden", view === "models" && !mobileWsOpen);
+    if(view !== "models") mobileWsOpen = false;
+  } else {
+    $("#sidebar").classList.toggle("hidden", view !== "models");
+    $("#workspace").classList.remove("hidden");
+  }
+  if(view === "credits") renderCredits();
+  if(!noScroll) window.scrollTo({top: 0});
+}
+$$("#desktopNav button, #bottomNav button").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+$("#creditsPill").addEventListener("click", () => switchView("credits"));
+window.addEventListener("resize", () => switchView(currentView, true));
+
+/* ================= model list ================= */
+let currentFilter = "all";
+function favs(){
+  try { return JSON.parse(localStorage.getItem("wah_favs_" + currentUser.email)) || []; } catch(e){ return []; }
+}
+function toggleFav(id){
+  const key = "wah_favs_" + currentUser.email;
+  let f = favs();
+  f = f.includes(id) ? f.filter(x => x !== id) : f.concat(id);
+  localStorage.setItem(key, JSON.stringify(f));
+  renderModelList();
+}
+function logoTileHTML(m, big){
+  const size = big ? 34 : 30;
+  if(m.logo) return `<img src="${m.logo}" alt="${esc(m.name)} logo" style="width:${size}px;height:${size}px" onerror="this.outerHTML='<span class=&quot;letter&quot; style=&quot;background:${m.tint}&quot;>${esc(m.letter)}</span>'">`;
+  return `<span class="letter" style="background:${m.tint}">${esc(m.letter)}</span>`;
+}
+function renderModelList(){
+  const q = ($("#modelSearch").value || "").trim().toLowerCase();
+  const f = favs();
+  const list = MODELS.filter(m => {
+    if(currentFilter === "my" && !f.includes(m.id)) return false;
+    if(currentFilter !== "all" && currentFilter !== "my" && m.cat !== currentFilter) return false;
+    if(q && !(m.name + " " + m.vendor + " " + m.desc).toLowerCase().includes(q)) return false;
+    return true;
+  });
+  $("#modelList").innerHTML = list.length ? list.map(m => `
+    <div class="model-row ${selectedModelId === m.id ? "selected" : ""}" data-id="${m.id}" role="button" tabindex="0">
+      <div class="logo-tile">${logoTileHTML(m)}</div>
+      <div class="model-info">
+        <b>${esc(m.name)}</b>
+        <div class="vendor">${esc(m.vendor)} · ${CAT_LABEL[m.cat]}</div>
+        <div class="mdesc">${esc(m.desc)}</div>
+      </div>
+      <div class="row-badges">
+        ${m.status === "free" ? '<span class="badge-free">Free</span>' : '<span class="badge-cat">Catalog</span>'}
+        <button class="fav-btn ${f.includes(m.id) ? "on" : ""}" type="button" data-fav="${m.id}" title="Save to My models" aria-label="Save ${esc(m.name)} to My models">
+          <svg viewBox="0 0 24 24" fill="${f.includes(m.id) ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        </button>
+      </div>
+    </div>`).join("") : `<p class="list-note">No models match. Try another search or filter.</p>`;
+  $$("#modelList .model-row").forEach(row => {
+    row.addEventListener("click", e => { if(e.target.closest("[data-fav]")) return; selectModel(row.dataset.id); });
+    row.addEventListener("keydown", e => { if(e.key === "Enter") selectModel(row.dataset.id); });
+  });
+  $$("#modelList [data-fav]").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); toggleFav(b.dataset.fav); }));
+}
+$("#modelSearch").addEventListener("input", renderModelList);
+$("#filterPills").addEventListener("click", e => {
+  const b = e.target.closest("[data-filter]"); if(!b) return;
+  currentFilter = b.dataset.filter;
+  $$("#filterPills .pill").forEach(p => p.classList.toggle("active", p === b));
+  renderModelList();
+});
+</script>
+
+<script>
+/* ================= Pollinations (free tier) ================= */
+async function fetchWithTimeout(url, ms){
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, {signal: ctl.signal}); }
+  finally { clearTimeout(timer); }
+}
+async function fetchTextAI(prompt){
+  const url = "https://text.pollinations.ai/" + encodeURIComponent(prompt) + "?model=openai-fast";
+  let lastErr;
+  for(let attempt = 1; attempt <= 3; attempt++){
+    try{
+      const res = await fetchWithTimeout(url, 90000);
+      const text = (await res.text()).trim();
+      if(!res.ok || !text) throw new Error("The free text service did not answer (HTTP " + res.status + ").");
+      if(/free limit reached/i.test(text)){
+        const e = new Error("limit"); e.kind = "limit"; e.detail = text; throw e;
+      }
+      if(/api key|unauthorized/i.test(text)) throw new Error("The free text service needs an API key right now.");
+      return text;
+    }catch(e){ if(e.kind) throw e; lastErr = e; if(attempt < 3) await sleep(4000 * attempt); }
+  }
+  throw lastErr;
+}
+let imgCooldownUntil = 0;
+function imgCooldownLeft(){ return Math.max(0, Math.ceil((imgCooldownUntil - Date.now()) / 1000)); }
+async function genImageBlob(prompt, w, h, onWait){
+  let lastErr, waits = 0;
+  for(let attempt = 1; attempt <= 5; attempt++){
+    const seed = Math.floor(Math.random() * 1000000);
+    const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(prompt) +
+      "?width=" + w + "&height=" + h + "&seed=" + seed + "&model=flux&nologo=true&referrer=waveaihub";
+    try{
+      const res = await fetchWithTimeout(url, 120000);
+      if(!res.ok){
+        let msg = ""; try{ msg = await res.text(); }catch(e){}
+        if(res.status === 402 || /free limit/i.test(msg)){
+          const m = msg.match(/retry after (\d+)\s*s/i);
+          const waitSec = Math.min(65, (m ? parseInt(m[1], 10) : 45) + 3);
+          if(waits < 2 && attempt < 5){
+            waits++;
+            for(let s = waitSec; s > 0; s--){ if(onWait) onWait(s); await sleep(1000); }
+            if(onWait) onWait(0);
+            continue;
+          }
+          const e = new Error("free-limit"); e.kind = "limit"; throw e;
+        }
+        if(res.status === 400 || res.status === 403 || /filter|blocked|nsfw|not allowed|content policy/i.test(msg)){
+          const e = new Error("filtered"); e.kind = "filtered"; throw e;
+        }
+        throw new Error("Image service busy (HTTP " + res.status + "). Try again in a moment.");
+      }
+      const blob = await res.blob();
+      if(!blob.type.startsWith("image/") || blob.size < 3000) throw new Error("Image service returned no image.");
+      return {blob, url};
+    }catch(e){
+      if(e.kind) throw e;
+      lastErr = e;
+      if(attempt < 5) await sleep(6000 * attempt);
+    }
+  }
+  throw lastErr;
+}
+function downloadBlob(blob, name){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+
+/* ================= workspace ================= */
+const chatHist = {}; // modelId -> [{role, text}]
+let lastImageBlob = null, lastImageName = "waveai-image.png";
+function selectModel(id){
+  const m = MODELS.find(x => x.id === id); if(!m) return;
+  selectedModelId = id;
+  renderModelList();
+  switchView("models");
+  if(window.innerWidth < 1024) mobileWsOpen = true;
+  $("#wsEmpty").classList.add("hidden");
+  $("#wsActive").classList.remove("hidden");
+  if(m.status === "catalog"){ renderCatalogWs(m); return; }
+  if(m.demo === "chat") renderChatWs(m);
+  else renderImageWs(m);
+  if(window.innerWidth < 1024){ $("#sidebar").classList.add("hidden"); $("#workspace").classList.remove("hidden"); window.scrollTo({top:0}); }
+}
+function wsHeadHTML(m){
+  return `<div class="ws-head"><div class="logo-tile">${logoTileHTML(m, true)}</div>
+    <div style="flex:1;min-width:0"><h2>${esc(m.name)}</h2><p>${esc(m.vendor)} · ${CAT_LABEL[m.cat]}</p></div>
+    <span class="badge-free">Free</span></div>`;
+}
+function backBtnHTML(){ return `<button class="back-btn mobile-only" type="button" onclick="mobileBack()"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg> All models</button>`; }
+function mobileBack(){ mobileWsOpen = false; $("#wsActive").classList.add("hidden"); $("#wsEmpty").classList.remove("hidden"); selectedModelId = null; renderModelList(); switchView("models"); }
+function renderCatalogWs(m){
+  $("#wsActive").innerHTML = `
+  <div class="ws-card">
+    ${backBtnHTML()}
+    <div class="ws-head"><div class="logo-tile">${logoTileHTML(m, true)}</div>
+      <div style="flex:1;min-width:0"><h2>${esc(m.name)}</h2><p>${esc(m.vendor)} · ${CAT_LABEL[m.cat]}</p></div>
+      <span class="badge-cat">Catalog</span></div>
+    <div class="notice amber" style="margin-top:14px"><b>${esc(m.name)} is a catalog entry, not a live connection.</b> This is the real paid model from ${esc(m.vendor)}, listed so you can browse it. WaveAI Hub does not have access to it — using it needs your own API key from the vendor, and that connection is coming soon.</div>
+    <p style="margin-top:14px;font-size:14px;color:var(--muted);line-height:1.6">${esc(m.desc)}</p>
+    <div class="ws-actions" style="margin-top:16px">
+      <button class="btn-ghost" type="button" onclick="selectModel('wave-chat')">Try WaveAI Chat free demo</button>
+      <button class="btn-ghost" type="button" onclick="selectModel('wave-image')">Try WaveAI Image free demo</button>
+    </div>
+  </div>`;
+}
+function renderChatWs(m){
+  const hist = chatHist[m.id] || [];
+  $("#wsActive").innerHTML = `
+  <div class="ws-card">
+    ${backBtnHTML()}
+    ${wsHeadHTML(m)}
+    <div class="notice" style="margin-top:14px"><b>Free demo via Pollinations.</b> Costs 1 credit per reply. The provider's content filters apply, and the free text tier allows about 100 replies a day per shared network — if the limit is reached, the service says so and resets at 00:00 UTC.</div>
+    <div class="chat-log" id="chatLog" style="margin-top:14px">
+      ${hist.length ? hist.map(msgHTML).join("") : `<div class="msg ai">Hello! I am the WaveAI Chat free demo. Ask me anything — writing, homework, ideas, plans, or code.${m.id === "wave-code" ? " Paste your code and tell me what to fix or explain." : ""}</div>`}
+    </div>
+    <div class="composer" style="margin-top:12px">
+      <textarea id="chatInput" placeholder="Ask WaveAI anything..." rows="2"></textarea>
+      <button class="send-btn" id="chatSend" type="button" aria-label="Send">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </div>
+    <p class="typing" id="chatStatus" style="margin-top:8px"></p>
+  </div>`;
+  const input = $("#chatInput");
+  input.addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendChat(m); } });
+  $("#chatSend").addEventListener("click", () => sendChat(m));
+  input.focus();
+}
+function msgHTML(msg){
+  if(msg.role === "sys") return `<div class="msg sys">${esc(msg.text)}</div>`;
+  const tools = msg.role === "ai" ? `<div class="mtools"><button type="button" onclick="copyMsg(this)">Copy</button></div>` : "";
+  return `<div class="msg ${msg.role}">${esc(msg.text)}${tools}</div>`;
+}
+function copyMsg(btn){
+  const text = btn.closest(".msg").firstChild.textContent;
+  navigator.clipboard?.writeText(text).then(() => toast("Copied.")).catch(() => toast("Copy not available."));
+}
+async function sendChat(m){
+  const input = $("#chatInput"), text = input.value.trim();
+  if(!text) return;
+  if(creditsLeft() < COSTS.chat){ toast("Out of free credits for today. See Credits to top up."); switchView("credits"); return; }
+  const hist = chatHist[m.id] = chatHist[m.id] || [];
+  hist.push({role:"user", text});
+  input.value = "";
+  const log = $("#chatLog");
+  log.innerHTML = hist.map(msgHTML).join("");
+  log.scrollTop = log.scrollHeight;
+  const status = $("#chatStatus"), sendBtn = $("#chatSend");
+  sendBtn.disabled = true; status.textContent = "WaveAI is thinking...";
+  spendCredits(COSTS.chat);
+  let prompt = text;
+  if(m.id === "wave-code") prompt = "You are a helpful coding assistant. Answer clearly with code examples when useful. User request: " + text;
+  try{
+    const reply = await fetchTextAI(prompt);
+    hist.push({role:"ai", text: reply});
+  }catch(e){
+    refundCredits(COSTS.chat);
+    if(e.kind === "limit"){
+      hist.push({role:"sys", text:"The free text service says its daily free limit is reached for this network (100 replies a day). It resets at 00:00 UTC. Your credit was refunded — try again after the reset, or use WaveAI Image meanwhile."});
+    } else {
+      hist.push({role:"sys", text:"Could not get a reply: " + (e.message || "service busy") + " Your credit was refunded."});
+    }
+  }
+  log.innerHTML = hist.map(msgHTML).join("");
+  log.scrollTop = log.scrollHeight;
+  status.textContent = ""; sendBtn.disabled = false; input.focus();
+}
+function renderImageWs(m){
+  $("#wsActive").innerHTML = `
+  <div class="ws-card">
+    ${backBtnHTML()}
+    ${wsHeadHTML(m)}
+    <div class="notice" style="margin-top:14px"><b>Free demo via Pollinations (Flux).</b> Costs 2 credits per image. Free tier: about 1 image per 45 seconds — the button counts down between generations. The provider's content filters apply.</div>
+    <div style="margin-top:14px">
+      <label class="f" for="imgPrompt">Describe your image</label>
+      <textarea id="imgPrompt" placeholder="A lighthouse on a rocky coast at sunset, waves crashing, cinematic light..." rows="3"></textarea>
+      <div class="opt-row">
+        <label><span class="f">Style</span>
+          <select id="imgStyle"><option value="">No extra style</option><option>Photorealistic</option><option>Digital art</option><option>Cinematic</option><option>Anime</option><option>Minimal flat design</option><option>Watercolor</option></select></label>
+        <label><span class="f">Shape</span>
+          <select id="imgAspect"><option value="768x768">Square (1:1)</option><option value="768x1024">Portrait (3:4)</option><option value="1024x768">Wide (16:9)</option></select></label>
+      </div>
+      <button class="btn-primary" id="imgGenBtn" type="button" style="margin-top:4px">Generate image · 2 credits</button>
+      <p class="cooldown hidden" id="imgCooldown"></p>
+    </div>
+    <div class="gen-img-wrap" id="imgResult" style="margin-top:14px"><div class="ph">Your image will appear here.<br>Tip: be specific — subject, setting, light, style.</div></div>
+    <div class="ws-actions hidden" id="imgActions" style="margin-top:12px">
+      <button class="btn-ghost" type="button" id="imgDownload">Download image</button>
+      <button class="btn-ghost" type="button" id="imgAgain">Generate another</button>
+    </div>
+  </div>`;
+  $("#imgGenBtn").addEventListener("click", () => generateImage(m, $("#imgPrompt").value.trim()));
+  $("#imgDownload").addEventListener("click", () => { if(lastImageBlob) downloadBlob(lastImageBlob, lastImageName); });
+  $("#imgAgain").addEventListener("click", () => { $("#imgPrompt").focus(); window.scrollTo({top:0}); });
+  tickCooldownUI();
+}
+let cooldownTimer = null;
+function tickCooldownUI(){
+  clearInterval(cooldownTimer);
+  const update = () => {
+    const left = imgCooldownLeft();
+    const btn = $("#imgGenBtn"), label = $("#imgCooldown");
+    if(!btn) { clearInterval(cooldownTimer); return; }
+    if(left > 0){ btn.disabled = true; btn.textContent = "Wait " + left + "s — free tier limit"; if(label){ label.classList.remove("hidden"); label.textContent = "Free tier: 1 image per 45 seconds. Next image in " + left + "s."; } }
+    else { btn.disabled = false; btn.textContent = "Generate image · 2 credits"; if(label) label.classList.add("hidden"); }
+  };
+  update();
+  cooldownTimer = setInterval(update, 1000);
+}
+async function generateImage(m, promptText, opts){
+  opts = opts || {};
+  const promptEl = $("#imgPrompt");
+  if(!promptText){ toast("Describe your image first."); promptEl?.focus(); return null; }
+  if(imgCooldownLeft() > 0){ toast("Free tier: wait " + imgCooldownLeft() + "s between images."); return null; }
+  if(creditsLeft() < COSTS.image){ toast("Out of free credits for today. See Credits to top up."); switchView("credits"); return null; }
+  const style = opts.style || ($("#imgStyle") ? $("#imgStyle").value : "");
+  const aspect = opts.aspect || ($("#imgAspect") ? $("#imgAspect").value : "768x768");
+  const [w, h] = aspect.split("x").map(Number);
+  const fullPrompt = promptText + (style ? ", " + style.toLowerCase() + " style" : "");
+  const resultBox = opts.resultBox || $("#imgResult");
+  const btn = opts.button || $("#imgGenBtn");
+  const waitLabel = opts.waitLabel || $("#imgCooldown");
+  spendCredits(COSTS.image);
+  if(btn) btn.disabled = true;
+  if(resultBox) resultBox.innerHTML = `<div class="ph">Generating your image...<br>This usually takes 10–40 seconds on the free tier.</div>`;
+  try{
+    const {blob} = await genImageBlob(fullPrompt, w, h, s => { if(waitLabel){ waitLabel.classList.remove("hidden"); waitLabel.textContent = s > 0 ? "Free tier is busy — retrying in " + s + "s..." : ""; } });
+    lastImageBlob = blob; lastImageName = "waveai-" + Date.now() + ".png";
+    const url = URL.createObjectURL(blob);
+    if(resultBox) resultBox.innerHTML = `<img src="${url}" alt="AI generated image: ${esc(promptText)}">`;
+    const actions = $("#imgActions"); if(actions) actions.classList.remove("hidden");
+    imgCooldownUntil = Date.now() + 45000;
+    tickCooldownUI();
+    toast("Image ready.");
+    return blob;
+  }catch(e){
+    refundCredits(COSTS.image);
+    if(resultBox){
+      if(e.kind === "limit") resultBox.innerHTML = `<div class="ph">The free image service hit its limit. Please wait a minute and try again.<br>Your credits were refunded.</div>`;
+      else if(e.kind === "filtered") resultBox.innerHTML = `<div class="ph">The provider's content filter blocked this prompt. Try a different description.<br>Your credits were refunded.</div>`;
+      else resultBox.innerHTML = `<div class="ph">Could not generate: ${esc(e.message || "service busy")}<br>Your credits were refunded. Try again.</div>`;
+    }
+    if(btn) btn.disabled = false;
+    return null;
+  }
+}
+</script>
+
+<script>
+/* ================= agents ================= */
+const AGENT_ICONS = {
+  poster:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L6 23"/><path d="M14 4h6v6"/>',
+  retouch:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18"/><path d="M12 8v8M8 12h8"/>',
+  tryon:'<path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>',
+  translate:'<path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1"/><path d="m22 22-5-10-5 10M14 18h6"/>',
+  logo:'<path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/>',
+  resume:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>'
+};
+function renderAgents(){
+  $("#agentGrid").innerHTML = AGENTS.map(a => `
+    <div class="agent-card">
+      <div class="aic"><svg class="ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${AGENT_ICONS[a.icon]}</svg></div>
+      <h3>${esc(a.name)} ${a.working ? '<span class="badge-free">Working</span>' : '<span class="badge-cat">Coming soon</span>'}</h3>
+      <p>${esc(a.desc)}</p>
+      ${a.working
+        ? `<button class="btn-primary" type="button" onclick="openAgent('${a.id}')">Open ${esc(a.name)}</button>`
+        : `<button class="btn-ghost" type="button" disabled style="opacity:.55;cursor:not-allowed">Coming soon</button>`}
+    </div>`).join("");
+}
+let poster = null, retouch = null;
+function stepsHTML(n, cur){
+  const labels = ["Describe", "Style", "Generate"];
+  return `<div class="steps">${labels.slice(0, n).map((l, i) => `<div class="step ${i + 1 < cur ? "done" : i + 1 === cur ? "on" : ""}">Step ${i + 1} · ${l}</div>`).join("")}</div>`;
+}
+function openAgent(id){
+  const flow = $("#agentFlow");
+  flow.classList.remove("hidden");
+  if(id === "poster"){ poster = {step:1, photo:null, product:"", style:"Minimal"}; renderPoster(); }
+  if(id === "retouch"){ retouch = {step:1, photo:null, desc:"", enh:"Sharpen and clarify"}; renderRetouch(); }
+  flow.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function uploadBoxHTML(state, key){
+  const photo = state.photo;
+  return `<label class="upload-box">${photo
+    ? `<img src="${photo}" alt="Uploaded photo preview"><br>Tap to change photo`
+    : `Tap to upload a photo<br><span style="font-size:12.5px">JPG or PNG, stays on your device</span>`}
+    <input type="file" accept="image/*" onchange="handleUpload(event, '${key}')"></label>`;
+}
+function handleUpload(e, key){
+  const file = e.target.files && e.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    if(key === "poster"){ poster.photo = reader.result; renderPoster(); }
+    else { retouch.photo = reader.result; renderRetouch(); }
+  };
+  reader.readAsDataURL(file);
+}
+const POSTER_STYLES = ["Minimal", "Bold and colorful", "Luxury", "Neon night", "Playful"];
+function renderPoster(){
+  const flow = $("#agentFlow");
+  let body = "";
+  if(poster.step === 1){
+    body = `
+      <label class="f" for="posterProduct">What is the product?</label>
+      <textarea id="posterProduct" placeholder="Example: Iced coffee in a clear cup, sold at a small cafe in Ormoc, price P79" rows="3">${esc(poster.product)}</textarea>
+      <label class="f">Product photo (optional)</label>
+      ${uploadBoxHTML(poster, "poster")}
+      <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-top:10px">Note: the free image service works from your description — it cannot use your exact photo file. Describe the product well and the photo helps you keep the details right.</p>
+      <div class="ws-actions" style="margin-top:14px"><button class="btn-ghost" type="button" onclick="closeAgent()">Cancel</button>
+      <button class="btn-primary" style="flex:1" type="button" onclick="posterNext(2)">Continue to style</button></div>`;
+  } else if(poster.step === 2){
+    body = `
+      <label class="f">Pick a poster style</label>
+      <div class="chips">${POSTER_STYLES.map(s => `<button class="chip ${poster.style === s ? "on" : ""}" type="button" onclick="poster.style='${s}';renderPoster()">${s}</button>`).join("")}</div>
+      ${poster.photo ? `<p style="font-size:13px;color:var(--muted);margin-top:12px">Product photo uploaded — kept as your reference.</p>` : ""}
+      <div class="ws-actions" style="margin-top:14px"><button class="btn-ghost" type="button" onclick="poster.step=1;renderPoster()">Back</button>
+      <button class="btn-primary" style="flex:1" type="button" onclick="posterNext(3)">Continue to generate</button></div>`;
+  } else {
+    body = `
+      <div class="notice"><b>Poster brief:</b> ${esc(poster.product || "No description yet")} · Style: ${esc(poster.style)}. Costs 2 credits. Free tier: about 1 image per 45 seconds.</div>
+      <div class="gen-img-wrap" id="posterResult" style="margin-top:14px"><div class="ph">Your poster will appear here.</div></div>
+      <div class="ws-actions" style="margin-top:14px"><button class="btn-ghost" type="button" onclick="poster.step=2;renderPoster()">Back</button>
+      <button class="btn-primary" style="flex:1" type="button" id="posterGenBtn" onclick="generatePoster()">Generate poster · 2 credits</button></div>
+      <div class="ws-actions hidden" id="posterActions" style="margin-top:10px"><button class="btn-ghost" type="button" onclick="downloadBlob(lastImageBlob, lastImageName)">Download poster</button></div>`;
+  }
+  flow.innerHTML = `<div class="ws-card"><div class="section-head"><h2>Poster Maker</h2><p>Advertising poster from your product description.</p></div>
+    <div style="margin-top:12px">${stepsHTML(3, poster.step)}<div style="margin-top:14px">${body}</div></div></div>`;
+}
+function posterNext(step){
+  if(step === 2){
+    const v = $("#posterProduct").value.trim();
+    if(!v){ toast("Describe your product first."); return; }
+    poster.product = v;
+  }
+  poster.step = step; renderPoster();
+}
+async function generatePoster(){
+  const prompt = "Advertising poster for " + poster.product + ". " + poster.style + " style poster design, professional product photography, clean layout with space for a headline, eye-catching, high quality, detailed";
+  const btn = $("#posterGenBtn");
+  const blob = await generateImage(null, prompt, {style:"", aspect:"768x1024", resultBox:$("#posterResult"), button:btn, waitLabel:null});
+  if(blob){ const a = $("#posterActions"); if(a) a.classList.remove("hidden"); }
+}
+function closeAgent(){ $("#agentFlow").classList.add("hidden"); $("#agentFlow").innerHTML = ""; }
+const RETOUCH_OPTS = [
+  {name:"Sharpen and clarify", desc:"sharper, clearer details, crisp edges, clean"},
+  {name:"Vivid color", desc:"vivid colors, rich saturation, balanced contrast"},
+  {name:"Portrait glow", desc:"soft portrait glow, smooth skin, flattering light"},
+  {name:"Bright and airy", desc:"bright, airy, well-lit, clean whites"}
+];
+function renderRetouch(){
+  const flow = $("#agentFlow");
+  let body = "";
+  if(retouch.step === 1){
+    body = `
+      <label class="f">Your photo</label>
+      ${uploadBoxHTML(retouch, "retouch")}
+      <label class="f" for="retouchDesc" style="margin-top:12px">What is in the photo?</label>
+      <textarea id="retouchDesc" placeholder="Example: a portrait of a young woman smiling outdoors, golden hour light" rows="3">${esc(retouch.desc)}</textarea>
+      <p style="font-size:13px;color:var(--muted);line-height:1.55;margin-top:10px">The free tier cannot edit your exact file. It regenerates an enhanced version from your description — your original stays untouched.</p>
+      <div class="ws-actions" style="margin-top:14px"><button class="btn-ghost" type="button" onclick="closeAgent()">Cancel</button>
+      <button class="btn-primary" style="flex:1" type="button" onclick="retouchNext(2)">Continue to enhancement</button></div>`;
+  } else if(retouch.step === 2){
+    body = `
+      <label class="f">Pick an enhancement</label>
+      <div class="chips">${RETOUCH_OPTS.map(o => `<button class="chip ${retouch.enh === o.name ? "on" : ""}" type="button" onclick="retouch.enh='${o.name}';renderRetouch()">${o.name}</button>`).join("")}</div>
+      <div class="ws-actions" style="margin-top:14px"><button class="btn-ghost" type="button" onclick="retouch.step=1;renderRetouch()">Back</button>
+      <button class="btn-primary" style="flex:1" type="button" onclick="retouchNext(3)">Continue to generate</button></div>`;
+  } else {
+    body = `
+      <div class="notice"><b>Retouch brief:</b> ${esc(retouch.desc || "No description yet")} · Enhancement: ${esc(retouch.enh)}. Costs 2 credits. Free tier: about 1 image per 45 seconds.</div>
+      <div class="compare" style="margin-top:14px">
+        <figure><figcaption>Original</figcaption>${retouch.photo ? `<img src="${retouch.photo}" alt="Original uploaded photo">` : `<div class="ph" style="padding:30px 10px">No photo uploaded</div>`}</figure>
+        <figure><figcaption>Retouched</figcaption><div id="retouchResult"><div class="ph" style="padding:30px 10px">Result will appear here.</div></div></figure>
+      </div>
+      <div class="ws-actions" style="margin-top:14px"><button class="btn-ghost" type="button" onclick="retouch.step=2;renderRetouch()">Back</button>
+      <button class="btn-primary" style="flex:1" type="button" id="retouchGenBtn" onclick="generateRetouch()">Generate retouched version · 2 credits</button></div>
+      <div class="ws-actions hidden" id="retouchActions" style="margin-top:10px"><button class="btn-ghost" type="button" onclick="downloadBlob(lastImageBlob, lastImageName)">Download retouched photo</button></div>`;
+  }
+  flow.innerHTML = `<div class="ws-card"><div class="section-head"><h2>Photo Retouching</h2><p>A cleaner, sharper, better-lit version of your photo.</p></div>
+    <div style="margin-top:12px">${stepsHTML(3, retouch.step)}<div style="margin-top:14px">${body}</div></div></div>`;
+}
+function retouchNext(step){
+  if(step === 2){
+    const v = $("#retouchDesc").value.trim();
+    if(!v){ toast("Describe what is in the photo first."); return; }
+    retouch.desc = v;
+  }
+  retouch.step = step; renderRetouch();
+}
+async function generateRetouch(){
+  const opt = RETOUCH_OPTS.find(o => o.name === retouch.enh) || RETOUCH_OPTS[0];
+  const prompt = "Professionally retouched photograph of " + retouch.desc + ", " + opt.desc + ", high quality, natural, detailed";
+  const box = $("#retouchResult");
+  // adapt: generateImage writes into a .gen-img-wrap; wrap our box content
+  box.innerHTML = `<div class="gen-img-wrap" id="retouchImgWrap" style="border:none;min-height:160px"><div class="ph">Generating...</div></div>`;
+  const blob = await generateImage(null, prompt, {style:"", aspect:"768x1024", resultBox:$("#retouchImgWrap"), button:$("#retouchGenBtn"), waitLabel:null});
+  if(blob){ const a = $("#retouchActions"); if(a) a.classList.remove("hidden"); }
+}
+
+/* ================= inspiration ================= */
+function renderInspire(){
+  $("#inspireGrid").innerHTML = INSPIRE.map((s, i) => `
+    <div class="inspire-card">
+      <img src="${s.img}" alt="Sample AI creation ${i + 1}: ${esc(s.prompt)}" loading="lazy" onerror="this.style.display='none'">
+      <div class="cap"><p>${esc(s.prompt)}</p>
+      <button type="button" onclick="useInspirePrompt(${i})">Use this prompt</button></div>
+    </div>`).join("");
+}
+function useInspirePrompt(i){
+  selectModel("wave-image");
+  setTimeout(() => { const p = $("#imgPrompt"); if(p){ p.value = INSPIRE[i].prompt; p.focus(); } window.scrollTo({top:0}); }, 60);
+}
+
+/* ================= PWA ================= */
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+$("#installBtn").addEventListener("click", async () => {
+  if(deferredPrompt){ deferredPrompt.prompt(); const r = await deferredPrompt.userChoice; deferredPrompt = null; toast(r.outcome === "accepted" ? "Installing WaveAI Hub..." : "Install dismissed."); }
+  else toast("Use your browser menu: Android — “Install app”; iPhone — Share, then “Add to Home Screen”.");
+});
+$("#copyGcashBtn").addEventListener("click", () => {
+  navigator.clipboard?.writeText("09513696236").then(() => toast("GCash number copied: 09513696236")).catch(() => toast("GCash: 09513696236"));
+});
+if("serviceWorker" in navigator){ window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {})); }
+
+/* ================= enter app / init ================= */
+function enterApp(email){
+  const users = loadUsers();
+  const acct = users[email];
+  if(!acct){ clearSession(); return; }
+  currentUser = {email, name: acct.name || email};
+  $("#brandSub").textContent = "Signed in as " + currentUser.name;
+  $("#authView").classList.add("hidden");
+  $("#appView").classList.remove("hidden");
+  renderModelList(); renderCredits(); renderAgents(); renderInspire();
+  switchView("models");
+}
+(function init(){
+  const email = getSession();
+  if(email && loadUsers()[email]) enterApp(email);
+})();
+</script>
+</body>
+</html>
